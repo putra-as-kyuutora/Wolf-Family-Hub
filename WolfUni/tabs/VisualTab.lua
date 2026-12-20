@@ -35,59 +35,44 @@ function VisualTab.Create(Window, Library)
 	-- Enable custom panel layout
 	local Layout = Window:CreatePanelLayout()
 	
-	-- Load panel modules from GitHub
+	-- Load panel modules from GitHub (NO PREVIEW)
 	local baseUrl = "https://raw.githubusercontent.com/putra-as-kyuutora/Wolf-Family-Hub/main/WolfUni/tabs/Visual/"
 	
 	print("📦 Loading Visual tab panels...")
 	
-	local PreviewPanel = loadstring(game:HttpGet(baseUrl .. "PreviewPanel.lua"))()
 	local WhatToDrawPanel = loadstring(game:HttpGet(baseUrl .. "WhatToDrawPanel.lua"))()
 	local ColourPanel = loadstring(game:HttpGet(baseUrl .. "ColourPanel.lua"))()
 	
-	print("✅ Visual panels loaded")
+	print("✅ Visual panels loaded (without preview)")
 	
 	-- ═══════════════════════════════════════════════════════
-	-- LAYOUT STRUCTURE
+	-- SIMPLE LAYOUT - JUST VERTICAL SPLIT (NO PREVIEW)
 	-- ═══════════════════════════════════════════════════════
 	--
-	-- Main horizontal split (Left side | Right side)
-	-- Left: Preview panel (45%)
-	-- Right: Vertical split (What to draw top | Colour bottom)
+	-- Vertical split: What to draw (top) | Colour (bottom)
 	--
 	
-	local MainHorizontalSplit = Window:CreateSplitContainer({
-		Orientation = "Horizontal",
-		InitialSplit = 0.45,
-		MinSize = 300,
-		Resizable = true
-	})
-	MainHorizontalSplit.Instance.Parent = Layout
-	
-	-- Right side vertical split
-	local RightVerticalSplit = Window:CreateSplitContainer({
+	local MainVerticalSplit = Window:CreateSplitContainer({
 		Orientation = "Vertical",
 		InitialSplit = 0.5,
 		MinSize = 150,
 		Resizable = true
 	})
+	MainVerticalSplit.Instance.Parent = Layout
 	
-	-- Create panels
-	local preview = PreviewPanel.Create(Window, Library, previewSettings)
+	-- Create panels (NO PREVIEW)
 	local whatToDraw = WhatToDrawPanel.Create(Window, Library, previewSettings)
 	local colour = ColourPanel.Create(Window, Library, previewSettings)
 	
 	-- Assemble layout
-	MainHorizontalSplit:SetPanel1(preview)
-	MainHorizontalSplit:SetPanel2(RightVerticalSplit)
-	RightVerticalSplit:SetPanel1(whatToDraw)
-	RightVerticalSplit:SetPanel2(colour)
+	MainVerticalSplit:SetPanel1(whatToDraw)
+	MainVerticalSplit:SetPanel2(colour)
 	
-	print("✅ Visual tab layout assembled")
+	print("✅ Visual tab layout assembled (without preview)")
 	
 	return {
 		Settings = previewSettings,
 		Panels = {
-			Preview = preview,
 			WhatToDraw = whatToDraw,
 			Colour = colour
 		}
